@@ -6,9 +6,11 @@
   outputs =
     { nixpkgs, ... }:
     let
-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
     in
     {
+      formatter.${system} = nixpkgs.legacyPackages.${system}.alejandra;
       packages.x86_64-linux.default = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "wttrbar";
         version = "1.1.0";
