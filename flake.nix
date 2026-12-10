@@ -11,7 +11,7 @@
     {
       packages.x86_64-linux.default = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "wttrbar";
-        version = "1.0.2";
+        version = "1.1.0";
         src = pkgs.lib.cleanSource ./.;
 
         nativeBuildInputs = with pkgs; [
@@ -23,8 +23,8 @@
 
         pnpmDeps = pkgs.fetchPnpmDeps {
           inherit (finalAttrs) pname version src;
-          fetcherVersion = 3;
-          hash = "sha256-cMIRpphc3h0CxmQ0TxH/YNGKBKwg8LYbnaam4dIEyLY=";
+          fetcherVersion = 5;
+          hash = "sha256-J16ZCoIpB56yiDjV7hQSx7B7S5KQa6C8JL2dv/f3dzk=";
         };
 
         buildPhase = ''
